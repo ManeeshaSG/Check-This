@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check This Out 😏</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 300px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #4CAF50;
+        color: white;
+    }
+
+    #noBtn {
+        background: #f44336;
+        color: white;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 16px;
+        opacity: 0.8;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Do you want to check this out? 👀</h1>
+
+    <div id="buttons">
+        <button id="yesBtn">Yes 😌</button>
+        <button id="noBtn">No 😒</button>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+let message = document.getElementById("message");
+
+let noClickCount = 0;
+
+let lines = [
+    "Are you sure? 😏",
+    "Think again 👀",
+    "You might regret this 😌",
+    "Last chance 😏",
+    "Just press yes already 😂"
+];
+
+noBtn.addEventListener("click", () => {
+    noClickCount++;
+
+    // Change text
+    message.innerText = lines[Math.floor(Math.random() * lines.length)];
+
+    // Resize buttons
+    let yesScale = 1 + noClickCount * 0.3;
+    let noScale = 1 - noClickCount * 0.1;
+
+    yesBtn.style.transform = `scale(${yesScale})`;
+    noBtn.style.transform = `scale(${noScale})`;
+
+    // Move button randomly
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1>I knew you'd choose right 😌</h1>
+            <h2>💐 This is for you</h2>
+            <p>You just unlocked something cute 😏</p>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
